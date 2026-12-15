@@ -1,0 +1,33 @@
+{
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "frame_id", "state", "decision", "perception", "branches", "requires_user_choice", "speech"],
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0"]},
+    "frame_id": {"type": "integer", "minimum": 0},
+    "state": {"type": "string", "enum": ["following", "turning", "junction", "blocked", "path_end", "uncertain"]},
+    "decision": {"type": "object", "additionalProperties": false,
+      "required": ["command", "clock_direction", "lock_action", "reason"],
+      "properties": {
+        "command": {"type": "string", "enum": ["forward", "adjust", "turn_left", "turn_right", "stop", "awaiting_choice"]},
+        "clock_direction": {"type": ["integer", "null"], "minimum": 1, "maximum": 12},
+        "lock_action": {"type": "string", "enum": ["keep", "change", "release"]},
+        "reason": {"type": "string", "enum": ["path_straight", "path_adjustment", "path_turn", "junction", "obstacle", "hazard", "warning_tactile", "path_end", "path_lost", "poor_visibility", "camera_alignment", "uncertain"]}
+      }},
+    "perception": {"type": "object", "additionalProperties": false,
+      "required": ["tactile_status", "obstacle_status", "hazard_status", "distance_meters"],
+      "properties": {
+        "tactile_status": {"type": "string", "enum": ["guiding", "warning", "absent", "uncertain"]},
+        "obstacle_status": {"type": "string", "enum": ["observed", "not_observed", "uncertain"]},
+        "hazard_status": {"type": "string", "enum": ["observed", "not_observed", "uncertain"]},
+        "distance_meters": {"type": "null"}
+      }},
+    "branches": {"type": "array", "maxItems": 11, "items": {"type": "object", "additionalProperties": false,
+      "required": ["clock_direction"], "properties": {"clock_direction": {"type": "integer", "minimum": 1, "maximum": 12}}}},
+    "requires_user_choice": {"type": "boolean"},
+    "speech": {"type": "object", "additionalProperties": false,
+      "required": ["requested", "priority", "event_key", "text"],
+      "properties": {"requested": {"type": "boolean"}, "priority": {"type": "string", "enum": ["normal", "urgent"]},
+        "event_key": {"type": "string"}, "text": {"type": "string"}}}
+  }
+}
+
