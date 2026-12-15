@@ -27,3 +27,4 @@ dart_defines*.json
 /doc/
 /docs/
 *.md
+!/README.md
